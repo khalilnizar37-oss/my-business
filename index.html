@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>My Business - خدماتي</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:linear-gradient(135deg,#0a0a2a,#1a1a3e);color:white;font-family:'Segoe UI',Tahoma,sans-serif;min-height:100vh;padding:15px}
+  body.english{direction:ltr;text-align:left}
+  .container{max-width:700px;margin:0 auto}
+  .lang-switch{text-align:left;margin-bottom:15px}
+  .lang-btn{background:rgba(255,255,255,0.15);padding:6px 12px;font-size:13px;margin:0 4px;border-radius:20px;cursor:pointer;border:none;color:white}
+  .avatar{width:80px;height:80px;background:linear-gradient(135deg,#6c5ce7,#00d2ff);border-radius:50%;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:36px}
+  h1{text-align:center;font-size:26px;margin-bottom:5px}
+  .sub{text-align:center;color:#00d2ff;margin-bottom:20px;font-size:13px}
+  .stat-box{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px}
+  .stat-item{background:rgba(255,255,255,0.08);padding:10px;border-radius:15px;text-align:center;flex:1;font-size:12px}
+  .stat-item span{font-size:22px;font-weight:bold;display:block;margin-top:5px}
+  .coins-box{background:rgba(255,255,255,0.1);padding:18px;border-radius:20px;text-align:center;margin-bottom:20px;border:1px solid rgba(255,215,0,0.5)}
+  .coins{font-size:38px;font-weight:bold;color:#ffd200}
+  button{background:linear-gradient(135deg,#6c5ce7,#00d2ff);color:white;border:none;padding:10px 18px;font-size:14px;border-radius:30px;margin:6px;cursor:pointer;transition:transform 0.2s}
+  button:active{transform:scale(0.96)}
+  .btn-whatsapp{background:#25D366}
+  .btn-game{background:#f7971e;color:#1a1300}
+  .btn-ad{background:#e74c3c}
+  .btn-donate{background:#f1c40f;color:#1a1300}
+  .btn-share{background:#1abc9c}
+  .btn-withdraw{background:#9b59b6}
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:25px 0}
+  .service-card{background:rgba(255,255,255,0.05);padding:12px 8px;border-radius:15px;text-align:center;border:1px solid rgba(255,255,255,0.1);cursor:pointer}
+  .service-card:hover{background:rgba(255,255,255,0.1);border-color:#ffd200}
+  .service-card .icon{font-size:28px;margin-bottom:6px}
+  .service-card h3{font-size:14px}
+  .service-card p{font-size:10px;color:#aaa;margin-top:4px}
+  .ad-watch,.withdraw-box{padding:12px;border-radius:18px;margin:12px 0;text-align:center}
+  .ad-watch{background:rgba(231,76,60,0.15);border:1px solid #e74c3c}
+  .withdraw-box{background:rgba(155,89,182,0.15);border:1px solid #9b59b6}
+  .bot-toggle{position:fixed;bottom:20px;right:20px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#2c3e50,#1a1a2e);font-size:30px;border:2px solid #ffd700;z-index:100;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .bot-window{position:fixed;bottom:85px;right:10px;left:10px;max-width:400px;margin:0 auto;background:white;border-radius:25px;border:2px solid #ffd700;display:none;z-index:1000}
+  .bot-window.open{display:block}
+  .bot-header{background:linear-gradient(135deg,#2c3e50,#1a1a2e);padding:12px 15px;border-radius:23px 23px 0 0;color:#ffd700;display:flex;justify-content:space-between;align-items:center}
+  .bot-avatar{display:flex;align-items:center;gap:8px}
+  .bot-avatar span:first-child{font-size:28px}
+  .bot-avatar span:last-child{font-size:14px;font-weight:bold}
+  .bot-close{background:none;border:none;font-size:22px;cursor:pointer;color:#ffd700;margin:0;padding:0}
+  .bot-messages{height:320px;overflow-y:auto;padding:12px;background:white}
+  .bot-message{background:#f0f0f0;color:#1a1a2e;padding:10px 14px;border-radius:18px;margin-bottom:10px;max-width:85%;width:fit-content;font-size:14px;border-bottom-right-radius:5px}
+  .user-message{background:#007aff;color:white;margin-left:auto;margin-right:0;border-bottom-right-radius:18px;border-bottom-left-radius:5px}
+  .bot-input{display:flex;padding:10px;gap:8px;background:white;border-top:1px solid #ddd;border-radius:0 0 25px 25px}
+  .bot-input input{flex:1;padding:10px 15px;border-radius:30px;border:1px solid #ccc;background:#f9f9f9;color:#1a1a2e;outline:none;font-size:14px}
+  .bot-input button{margin:0;padding:8px 16px;background:#ffd700;color:#1a1a2e;font-weight:bold}
+  .contact{text-align:center;margin-top:25px;padding:15px;background:rgba(255,255,255,0.05);border-radius:20px;font-size:12px}
+  .contact a{color:#00d2ff;text-decoration:none}
+  footer{text-align:center;margin-top:20px;font-size:11px;opacity:0.6}
+  .share-link{background:rgba(26,188,156,0.15);padding:10px;border-radius:15px;margin-top:15px;font-size:11px;word-break:break-all}
+  @media(max-width:550px){.stat-item span{font-size:18px}.coins{font-size:30px}button{padding:8px 14px;font-size:12px}}
+  .toast-msg{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#ffd700;color:#1a1a2e;padding:10px 20px;border-radius:30px;font-weight:bold;z-index:2000;animation:fadeOut 2s forwards}
+  @keyframes fadeOut{0%{opacity:1}70%{opacity:1}100%{opacity:0;visibility:hidden}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="lang-switch">
+    <button class="lang-btn" id="langArBtn">🇸🇦 العربية</button>
+    <button class="lang-btn" id="langEnBtn">🇬🇧 English</button>
+  </div>
+  <div class="avatar">💰</div>
+  <h1 id="title">✨ My Business ✨</h1>
+  <div class="sub" id="subtitle">اربح من الإعلانات واللعب</div>
+  <div class="stat-box">
+    <div class="stat-item">🪙 <span id="coinLabel">العملات</span><br><span id="coinDisplay">0</span></div>
+    <div class="stat-item">💎 <span id="gemLabel">الجواهر</span><br><span id="gemDisplay">0</span></div>
+    <div class="stat-item">🎮 <span id="scoreLabel">نقاط اللعب</span><br><span id="gameScoreDisplay">0</span></div>
+  </div>
+  <div class="coins-box">
+    <div id="balanceTitle">💰 رصيد الأرباح القابلة للسحب 💰</div>
+    <div class="coins" id="balanceDisplay">0</div>
+    <div id="conversionInfo" style="font-size:11px;margin-top:5px">(1 جواهر = 10 عملات = 10 دينار جزائري)</div>
+  </div>
+  <div style="text-align:center">
+    <button id="collectBtn" class="btn-game">➕ اجمع عملة</button>
+    <button id="whatsappBtn" class="btn-whatsapp">📱 واتساب</button>
+  </div>
+  <div class="ad-watch">
+    <span id="adTitle" style="font-size:15px">📺 شاهد إعلانات واربح</span><br>
+    <button id="watchAdCoinBtn" class="btn-ad" style="margin:4px">🪙 شاهد إعلان ← +50 عملة</button>
+    <button id="watchAdGemBtn" class="btn-ad" style="margin:4px;background:#9b59b6">💎 شاهد إعلان ← +5 جواهر</button>
+  </div>
+  <div class="withdraw-box">
+    <span id="withdrawTitle" style="font-size:15px">💵 استلم أرباحك 💵</span><br>
+    <p id="withdrawInfo" style="font-size:11px;margin:6px">للجزائر: حول أرباحك عبر Baridi Mob أو CCP</p>
+    <button id="withdrawBtn" class="btn-withdraw">📲 طلب سحب الأرباح</button>
+  </div>
+  <div style="text-align:center">
+    <button id="gameBtn" class="btn-game">🎮 العب واربح نقاط</button>
+    <button id="donateBtn" class="btn-donate">❤️ تبرع لتطوير التطبيق</button>
+    <button id="shareBtn" class="btn-share">📤 مشاركة التطبيق</button>
+  </div>
+  <div class="services">
+    <div class="service-card" data-service-ar="تصميم مواقع" data-service-en="Web Design"><div class="icon">🌐</div><h3 class="service-title">تصميم مواقع</h3><p>يبدأ من 150$</p></div>
+    <div class="service-card" data-service-ar="تطوير تطبيقات" data-service-en="App Dev"><div class="icon">📱</div><h3 class="service-title">تطوير تطبيقات</h3><p>يبدأ من 300$</p></div>
+    <div class="service-card" data-service-ar="أتمتة وسكربتات" data-service-en="Automation"><div class="icon">⚙️</div><h3 class="service-title">أتمتة</h3><p>يبدأ من 80$</p></div>
+    <div class="service-card" data-service-ar="تصميم واجهات UI/UX" data-service-en="UI/UX"><div class="icon">🎨</div><h3 class="service-title">تصميم واجهات</h3><p>يبدأ من 100$</p></div>
+    <div class="service-card" data-service-ar="صيانة ودعم" data-service-en="Maintenance"><div class="icon">🔧</div><h3 class="service-title">صيانة ودعم</h3><p>30$/شهر</p></div>
+    <div class="service-card" data-service-ar="استشارات تقنية" data-service-en="Consulting"><div class="icon">🚀</div><h3 class="service-title">استشارات</h3><p>40$/ساعة</p></div>
+  </div>
+  <div class="share-link" id="shareLinkBox" style="display:none">
+    📋 <span id="shareLinkText">رابط التطبيق</span>: <span id="shareUrl">جاري التحميل...</span><br>
+    <button id="copyLinkBtn" style="margin-top:8px;padding:6px 12px;background:#1abc9c">📋 نسخ الرابط</button>
+  </div>
+  <div class="contact">
+    📞 <a href="tel:+213671476969">+213 671 47 69 69</a><br>
+    📍 <span id="location">الجزائر • Algérie</span>
+  </div>
+  <footer>© 2026 My Business — <span id="rights">جميع الحقوق محفوظة</span></footer>
+</div>
+
+<button class="bot-toggle" id="botToggle">😊</button>
+<div class="bot-window" id="botWindow">
+  <div class="bot-header">
+    <div class="bot-avatar"><span>😎✨</span><span id="botName">مساعد My Business</span></div>
+    <button class="bot-close" id="botClose">✕</button>
+  </div>
+  <div class="bot-messages" id="botMessages">
+    <div class="bot-message" id="welcomeMsg">👋 مرحباً! أنا مساعدك الذكي. اسألني عن الخدمات والأسعار وطريقة الربح 😊</div>
+  </div>
+  <div class="bot-input">
+    <input type="text" id="botInput" placeholder="اكتب سؤالك...">
+    <button id="botSend">📨 إرسال</button>
+  </div>
+</div>
+
+<script>
+  function showToast(msg){
+    let toast=document.createElement('div');
+    toast.className='toast-msg';
+    toast.innerText=msg;
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),2000);
+  }
+
+  let currentLang='ar';
+  const texts={
+    ar:{title:'✨ My Business ✨',subtitle:'اربح من الإعلانات واللعب',coinLabel:'العملات',gemLabel:'الجواهر',scoreLabel:'نقاط اللعب',balanceTitle:'💰 رصيد الأرباح القابلة للسحب 💰',conversionInfo:'(1 جواهر = 10 عملات = 10 دينار جزائري)',collectText:'➕ اجمع عملة',whatsappText:'واتساب',adTitle:'📺 شاهد إعلانات واربح',adCoinText:'🪙 شاهد إعلان ← +50 عملة',adGemText:'💎 شاهد إعلان ← +5 جواهر',withdrawTitle:'💵 استلم أرباحك 💵',withdrawInfo:'للجزائر: حول أرباحك عبر Baridi Mob أو CCP',withdrawText:'📲 طلب سحب الأرباح',gameText:'🎮 العب واربح نقاط',donateText:'❤️ تبرع لتطوير التطبيق',shareText:'📤 مشاركة التطبيق',shareLinkText:'رابط التطبيق',copyText:'نسخ الرابط',location:'الجزائر • Algérie',rights:'جميع الحقوق محفوظة',botName:'مساعد My Business',welcomeMsg:'👋 مرحباً! أنا مساعدك الذكي. اسألني عن الخدمات والأسعار وطريقة الربح 😊',withdrawSuccess:'🎉 تم طلب السحب بنجاح! سيتم التواصل معك قريباً',insufficient:'⚠️ رصيدك غير كافٍ! تحتاج 100 عملة على الأقل'},
+    en:{title:'✨ My Business ✨',subtitle:'Earn from ads & games',coinLabel:'Coins',gemLabel:'Gems',scoreLabel:'Game Score',balanceTitle:'💰 Withdrawable Balance 💰',conversionInfo:'(1 Gem = 10 Coins = 10 DZD)',collectText:'➕ Collect Coin',whatsappText:'WhatsApp',adTitle:'📺 Watch Ads & Earn',adCoinText:'🪙 Watch Ad → +50 Coins',adGemText:'💎 Watch Ad → +5 Gems',withdrawTitle:'💵 Withdraw Your Earnings 💵',withdrawInfo:'For Algeria: Transfer via Baridi Mob or CCP',withdrawText:'📲 Request Withdrawal',gameText:'🎮 Play & Earn Points',donateText:'❤️ Donate to Support',shareText:'📤 Share App',shareLinkText:'App Link',copyText:'Copy Link',location:'Algeria • Algérie',rights:'All Rights Reserved',botName:'My Business Assistant',welcomeMsg:'👋 Hello! I am your smart assistant. Ask me about services, prices, and how to earn 😊',withdrawSuccess:'🎉 Withdrawal request sent! We will contact you soon',insufficient:'⚠️ Insufficient balance! Need at least 100 coins'}
+  };
+
+  function setLanguage(lang){
+    currentLang=lang;
+    document.body.classList.toggle('english',lang==='en');
+    document.body.dir=lang==='ar'?'rtl':'ltr';
+    document.getElementById('title').innerText=texts[lang].title;
+    document.getElementById('subtitle').innerText=texts[lang].subtitle;
+    document.getElementById('coinLabel').innerHTML=texts[lang].coinLabel;
+    document.getElementById('gemLabel').innerHTML=texts[lang].gemLabel;
+    document.getElementById('scoreLabel').innerHTML=texts[lang].scoreLabel;
+    document.getElementById('balanceTitle').innerText=texts[lang].balanceTitle;
+    document.getElementById('conversionInfo').innerText=texts[lang].conversionInfo;
+    document.getElementById('collectBtn').innerHTML=texts[lang].collectText;
+    document.getElementById('whatsappBtn').innerHTML='📱 '+texts[lang].whatsappText;
+    document.getElementById('adTitle').innerText=texts[lang].adTitle;
+    document.getElementById('watchAdCoinBtn').innerHTML=texts[lang].adCoinText;
+    document.getElementById('watchAdGemBtn').innerHTML=texts[lang].adGemText;
+    document.getElementById('withdrawTitle').innerText=texts[lang].withdrawTitle;
+    document.getElementById('withdrawInfo').innerText=texts[lang].withdrawInfo;
+    document.getElementById('withdrawBtn').innerHTML=texts[lang].withdrawText;
+    document.getElementById('gameBtn').innerHTML='🎮 '+texts[lang].gameText;
+    document.getElementById('donateBtn').innerHTML='❤️ '+texts[lang].donateText;
+    document.getElementById('shareBtn').innerHTML='📤 '+texts[lang].shareText;
+    document.getElementById('shareLinkText').innerText=texts[lang].shareLinkText;
+    document.getElementById('copyLinkBtn').innerHTML='📋 '+texts[lang].copyText;
+    document.getElementById('location').innerText=texts[lang].location;
+    document.getElementById('rights').innerText=texts[lang].rights;
+    document.getElementById('botName').innerText=texts[lang].botName;
+    document.getElementById('welcomeMsg').innerHTML=texts[lang].welcomeMsg;
+    document.querySelectorAll('.service-card').forEach(card=>{
+      let h3=card.querySelector('.service-title');
+      if(h3) h3.innerText=lang==='ar'?card.getAttribute('data-service-ar'):card.getAttribute('data-service-en');
+    });
+  }
+
+  document.getElementById('langArBtn').onclick=function(){setLanguage('ar');};
+  document.getElementById('langEnBtn').onclick=function(){setLanguage('en');};
+
+  let coins=parseInt(localStorage.getItem('coins'))||0;
+  let gems=parseInt(localStorage.getItem('gems'))||0;
+  let gameScore=parseInt(localStorage.getItem('gameScore'))||0;
+  let balance=parseInt(localStorage.getItem('balance'))||0;
+
+  function updateAll(){
+    document.getElementById('coinDisplay').innerText=coins;
+    document.getElementById('gemDisplay').innerText=gems;
+    document.getElementById('gameScoreDisplay').innerText=gameScore;
+    document.getElementById('balanceDisplay').innerText=balance;
+  }
+  function saveAll(){
+    localStorage.setItem('coins',coins);
+    localStorage.setItem('gems',gems);
+    localStorage.setItem('gameScore',gameScore);
+    localStorage.setItem('balance',balance);
+  }
+  updateAll();
+
+  document.getElementById('collectBtn').onclick=function(){
+    coins++;
+    balance=coins+(gems*10);
+    updateAll();
+    saveAll();
+    showToast('+1 🪙');
+  };
+
+  document.getElementById('whatsappBtn').onclick=function(){
+    window.open("https://wa.me/213671476969?text="+encodeURIComponent("السلام عليكم، أرغب في الاستفسار عن خدماتكم"),"_blank");
+  };
+
+  document.getElementById('watchAdCoinBtn').onclick=function(){
+    let btn=this;
+    btn.disabled=true;
+    let originalText=btn.innerHTML;
+    btn.innerHTML=currentLang==='ar'?"⏳ جاري...":"⏳ Loading...";
+    setTimeout(()=>{
+      coins+=50;
+      balance=coins+(gems*10);
+      updateAll();
+      saveAll();
+      showToast('+50 🪙');
+      btn.disabled=false;
+      btn.innerHTML=originalText;
+    },2000);
+  };
+
+  document.getElementById('watchAdGemBtn').onclick=function(){
+    let btn=this;
+    btn.disabled=true;
+    let originalText=btn.innerHTML;
+    btn.innerHTML=currentLang==='ar'?"⏳ جاري...":"⏳ Loading...";
+    setTimeout(()=>{
+      gems+=5;
+      balance=coins+(gems*10);
+      updateAll();
+      saveAll();
+      showToast('+5 💎');
+      btn.disabled=false;
+      btn.innerHTML=originalText;
+    },2000);
+  };
+
+  document.getElementById('withdrawBtn').onclick=function(){
+    if(balance<100){
+      alert(currentLang==='ar'?texts.ar.insufficient:texts.en.insufficient);
+      return;
+    }
+    let msg=`مرحباً! أريد سحب أرباحي:\n💰 الرصيد: ${balance} عملة\n💎 الجواهر: ${gems}`;
+    window.open("https://wa.me/213671476969?text="+encodeURIComponent(msg),"_blank");
+    alert(currentLang==='ar'?texts.ar.withdrawSuccess:texts.en.withdrawSuccess);
+  };
+
+  document.getElementById('donateBtn').onclick=function(){
+    alert(currentLang==='ar'?'❤️ شكراً لدعمك!\n\nطرق التبرع:\n• Baridi Mob: 213671476969':'❤️ Thank you!\nDonation: Baridi Mob +213671476969');
+  };
+
+  let currentUrl=window.location.href;
+  document.getElementById('shareUrl').innerText=currentUrl||"https://my-business.netlify.app";
+  document.getElementById('shareLinkBox').style.display='block';
+  document.getElementById('shareBtn').onclick=function(){
+    if(navigator.share) navigator.share({title:'My Business',text:'اربح من الإعلانات واللعب! 🎮💰',url:currentUrl});
+    else document.getElementById('shareLinkBox').style.display='block';
+  };
+  document.getElementById('copyLinkBtn').onclick=function(){
+    navigator.clipboard.writeText(document.getElementById('shareUrl').innerText);
+    showToast('✅ '+(currentLang==='ar'?'تم نسخ الرابط':'Link copied'));
+  };
+
+  document.getElementById('gameBtn').onclick=function(){
+    let modalHtml=`
+    <div id="gameModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">
+      <div style="background:linear-gradient(135deg,#0a0a2a,#1a1a3e);border-radius:30px;padding:20px;width:100%;max-width:380px;text-align:center;border:2px solid gold">
+        <h2 style="color:white">🎮 ${currentLang==='ar'?'العب واربح نقاط':'Play & Earn Points'} 🎮</h2>
+        <div id="gameTimer" style="font-size:24px;margin:10px;color:#ffd200">⏱️ 30 ${currentLang==='ar'?'ثانية':'sec'}</div>
+        <div id="gameCurrentScore" style="font-size:20px;margin:10px;color:white">🎯 ${currentLang==='ar'?'النقاط':'Points'}: 0</div>
+        <div id="gameArea" style="position:relative;height:280px;background:rgba(0,0,0,0.4);border-radius:20px;margin:15px 0;overflow:hidden;border:2px solid gold"></div>
+        <button id="startGameBtn2" style="background:#f7971e;color:#1a1300;padding:10px 20px;border-radius:30px;border:none;cursor:pointer">▶ ${currentLang==='ar'?'ابدأ اللعب':'Start Game'}</button>
+        <button id="closeGameBtn" style="background:#e74c3c;color:white;margin-top:10px;padding:10px 20px;border-radius:30px;border:none;cursor:pointer">✕ ${currentLang==='ar'?'إغلاق':'Close'}</button>
+      </div>
+    </div>`;
+    document.body.insertAdjacentHTML('beforeend',modalHtml);
+    let area=document.getElementById('gameArea');
+    let timerSpan=document.getElementById('gameTimer');
+    let scoreSpan=document.getElementById('gameCurrentScore');
+    let startBtn2=document.getElementById('startGameBtn2');
+    let closeBtn2=document.getElementById('closeGameBtn');
+    let running=false,time=30,score=0,spawnInt=null,timerInt=null;
+    let spawn=function(){
+      if(!running || !area) return;
+      let isGem=Math.random()<0.2;
+      let item=document.createElement('div');
+      item.innerHTML=isGem?'💎':'🪙';
+      item.style.cssText='position:absolute;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;'+(isGem?'background:radial-gradient(circle,#bff9ff,#23a6d5);box-shadow:0 0 15px #00d2ff':'background:radial-gradient(circle,#ffd200,#f7971e);box-shadow:0 0 15px #ffd200');
+      let maxX=Math.max(0,area.clientWidth-50);
+      let maxY=Math.max(0,area.clientHeight-50);
+      item.style.left=Math.random()*maxX+'px';
+      item.style.top=Math.random()*maxY+'px';
+      item.onclick=function(){
+        if(isGem) score+=5;
+        else score++;
+        scoreSpan.innerHTML=`🎯 ${currentLang==='ar'?'النقاط':'Points'}: ${score}`;
+        item.remove();
+      };
+      area.appendChild(item);
+      setTimeout(function(){if(item.parentNode) item.remove();},1200);
+    };
+    let endGame=function(){
+      running=false;
+      clearInterval(spawnInt);
+      clearInterval(timerInt);
+      gameScore+=score;
+      coins+=score;
+      balance=coins+(gems*10);
+      updateAll();
+      saveAll();
+      showToast(`🎉 +${score} 🪙`);
+      let modal=document.getElementById('gameModal');
+      if(modal) modal.remove();
+    };
+    let startGameFunc=function(){
+      if(running) return;
+      running=true;
+      score=0;
+      time=30;
+      scoreSpan.innerHTML=`🎯 ${currentLang==='ar'?'النقاط':'Points'}: 0`;
+      timerSpan.innerHTML=`⏱️ 30 ${currentLang==='ar'?'ثانية':'sec'}`;
+      area.innerHTML='';
+      spawnInt=setInterval(spawn,700);
+      timerInt=setInterval(function(){
+        time--;
+        timerSpan.innerHTML=`⏱️ ${time} ${currentLang==='ar'?'ثانية':'sec'}`;
+        if(time<=0) endGame();
+      },1000);
+      startBtn2.disabled=true;
+      startBtn2.innerHTML=currentLang==='ar'?'🎮 جاري اللعب...':'🎮 Playing...';
+    };
+    startBtn2.onclick=startGameFunc;
+    closeBtn2.onclick=function(){let modal=document.getElementById('gameModal');if(modal) modal.remove();};
+  };
+
+  let botToggle=document.getElementById('botToggle');
+  let botWindow=document.getElementById('botWindow');
+  let botClose=document.getElementById('botClose');
+  let botMessages=document.getElementById('botMessages');
+  let botInput=document.getElementById('botInput');
+  let botSend=document.getElementById('botSend');
+
+  botToggle.onclick=function(){botWindow.classList.toggle('open');};
+  botClose.onclick=function(){botWindow.classList.remove('open');};
+
+  function addBotMessage(text,isUser){
+    let msgDiv=document.createElement('div');
+    msgDiv.className='bot-message'+(isUser?' user-message':'');
+    msgDiv.innerText=text;
+    botMessages.appendChild(msgDiv);
+    botMessages.scrollTop=botMessages.scrollHeight;
+  }
+
+  function botReply(msg){
+    let m=msg.toLowerCase();
+    if(m.includes('موقع')||m.includes('web')) return "🌐 تصميم المواقع: 150$-500$، مدة 5-10 أيام";
+    if(m.includes('تطبيق')||m.includes('app')) return "📱 تطوير التطبيقات: 300$-1000$، مدة 10-14 يوم";
+    if(m.includes('أتمتة')) return "⚙️ الأتمتة: 80$-300$، مدة 2-5 أيام";
+    if(m.includes('سعر')) return "💰 الأسعار: مواقع 150$، تطبيقات 300$، أتمتة 80$";
+    if(m.includes('خدمات')) return "📋 خدماتي: تصميم مواقع، تطوير تطبيقات، أتمتة، صيانة، استشارات";
+    return "💡 كيف أقدر أساعدك؟ اسأل عن الخدمات أو الأسعار!";
+  }
+
+  function sendBotMessage(){
+    let text=botInput.value.trim();
+    if(!text) return;
+    addBotMessage(text,true);
+    botInput.value='';
+    setTimeout(()=>addBotMessage(botReply(text),false),500);
+  }
+
+  botSend.onclick=sendBotMessage;
+  botInput.onkeypress=function(e){if(e.key==='Enter') sendBotMessage();};
+
+  document.querySelectorAll('.service-card').forEach(function(card){
+    card.onclick=function(){
+      let service=card.querySelector('.service-title')?.innerText||'خدمة';
+      botWindow.classList.add('open');
+      setTimeout(function(){
+        addBotMessage(service,true);
+        setTimeout(function(){addBotMessage(botReply(service),false);},500);
+      },200);
+    };
+  });
+</script>
+</body>
+</html>
